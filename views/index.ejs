@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<h1>Posts</h1>
+
+<% if (!currentUser) { %>
+  <p class="note">Log in and join the club to see who wrote each post.</p>
+<% } else if (!currentUser.is_member) { %>
+  <p class="note"><a href="/join-club">Join the club</a> to see authors and dates.</p>
+<% } %>
+
+<% if (posts.length === 0) { %>
+  <p>No posts yet.</p>
+<% } %>
+
+<% posts.forEach(post => { %>
+  <article class="message">
+    <h2><%= post.title %></h2>
+    <p><%= post.text %></p>
+
+    <% if (currentUser && currentUser.is_member) { %>
+      <footer>
+        <small>
+          by <%= post.first_name %> <%= post.last_name %> &middot;
+          <%= new Date(post.created_at).toLocaleString('en-US') %>
+        </small>
+      </footer>
+    <% } %>
+
+    <% if (currentUser && currentUser.is_admin) { %>
+      <form action="/new-post/<%= post.id %>/delete" method="POST" class="inline">
+        <button type="submit" class="danger">Delete</button>
+      </form>
+    <% } %>
+  </article>
+<% }) %>
+<%- include('partials/footer') %>

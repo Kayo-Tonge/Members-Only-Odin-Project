@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<h1>New post</h1>
+<%- include('partials/errors', { errors }) %>
+<form action="/new-post" method="POST">
+  <label>Title
+    <input name="title" required maxlength="100" value="<%= values.title || '' %>">
+  </label>
+  <label>Post
+    <textarea name="text" rows="5" required maxlength="1000"><%= values.text || '' %></textarea>
+  </label>
+  <button type="submit">Post</button>
+</form>
+<%- include('partials/footer') %>

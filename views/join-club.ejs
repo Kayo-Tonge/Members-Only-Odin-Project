@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<h1>Join the club</h1>
+<% if (currentUser.is_member) { %>
+  <p>You're already a member.</p>
+<% } %>
+<p>Enter the secret passcode to unlock authors and dates.</p>
+<% if (error) { %><ul class="errors"><li><%= error %></li></ul><% } %>
+<form action="/join-club" method="POST">
+  <label>Passcode
+    <input name="passcode" type="password" required>
+  </label>
+  <button type="submit">Join</button>
+</form>
+<%- include('partials/footer') %>

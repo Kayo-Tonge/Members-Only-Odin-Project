@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<h1>Sign up</h1>
+<%- include('partials/errors', { errors }) %>
+<form action="/sign-up" method="POST">
+  <label>First name
+    <input name="firstName" required maxlength="100" value="<%= first_name || '' %>">
+  </label>
+  <label>Last name
+    <input name="lastName" required maxlength="100" value="<%= last_name || '' %>">
+  </label>
+  <label>Email
+    <input name="email" type="email" required value="<%= email || '' %>">
+  </label>
+  <label>Password
+    <input name="password" type="password" required minlength="8">
+  </label>
+  <label>Confirm password
+    <input name="confirmPassword" type="password" required minlength="8">
+  </label>
+  <button type="submit">Sign up</button>
+</form>
+<%- include('partials/footer') %>
